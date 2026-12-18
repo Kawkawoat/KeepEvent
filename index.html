@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายงานยอดขาย THE MALL LIFESTORE KEEPERS CLUB 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- ส่วนหัว (Sticky Header) -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col gap-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
+              THE MALL LIFESTORE KEEPERS CLUB 2026
+            </span>
+            <span id="sheetStatusBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
+              ● โหมดออฟไลน์ (localStorage)
+            </span>
+          </div>
+          <h1 class="text-base sm:text-xl font-bold text-slate-900 tracking-tight break-words">
+            รายงานยอดขาย THE MALL LIFESTORE KEEPERS CLUB 2026
+          </h1>
+        </div>
+
+        <!-- ปุ่มเครื่องมือหลัก (ไม่ล้นบนมือถือ) -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          <button
+            id="btnSyncSheet"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white hover:bg-sky-700 active:scale-[0.99] transition shadow-sm"
+          >
+            <span>↻ โหลดจากชีต</span>
+          </button>
+          <button
+            id="btnSetPin"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 active:scale-[0.99] transition"
+          >
+            <span id="btnSetPinLabel">🔒 ตั้งรหัส PIN</span>
+          </button>
+          <button
+            id="btnAddShop"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 active:scale-[0.99] transition shadow-sm"
+          >
+            <span>+ เพิ่มร้านค้า</span>
+          </button>
+          <button
+            id="btnCopySummary"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.99] transition shadow-sm"
+          >
+            <span>คัดลอกสรุปส่งเจ้าของงาน</span>
+          </button>
+          <button
+            id="btnExportSelectedCsv"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-50 transition"
+          >
+            <span>ส่งออก CSV โซนที่เลือก</span>
+          </button>
+          <button
+            id="btnResetData"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 transition"
+          >
+            <span>รีเซ็ตแคชในเครื่อง</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- แถบเลือกวันที่ทำงาน + ตัวกรองโซน + ค้นหา -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 pt-0.5">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5" role="tablist" aria-label="เลือกวันที่ทำงาน">
+          <button data-day="18" class="day-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border">18 ธ.ค. 69</button>
+          <button data-day="19" class="day-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border">19 ธ.ค. 69</button>
+          <button data-day="20" class="day-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border">20 ธ.ค. 69</button>
+          <button data-day="all" class="day-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border">รวม 3 วัน</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="grid grid-cols-3 p-1 rounded-xl bg-slate-100 border border-slate-200" role="tablist" aria-label="กรองโซน">
+            <button data-zone="ALL" class="zone-tab px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">ทั้งหมด</button>
+            <button data-zone="MU" class="zone-tab px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">Zone Mu</button>
+            <button data-zone="VINYL" class="zone-tab px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">Zone Vinyl</button>
+          </div>
+          <div class="relative sm:w-64">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="ค้นหาชื่อร้านค้า..."
+              class="w-full pl-9 pr-3 py-1.5 rounded-xl text-sm bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- เนื้อหาหลัก -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+    <!-- แถบแจ้งเตือนกรณีเชื่อม API ยังไม่ครบ -->
+    <div id="apiHintBanner" class="hidden rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs sm:text-sm text-amber-900">
+      <strong class="font-semibold">ยังไม่ได้ใส่ลิงก์ Apps Script Web App:</strong>
+      กรุณาเปิดไฟล์นี้แล้วแก้ค่า <code class="px-1.5 py-0.5 rounded bg-amber-100 font-mono">API_URL</code> ในส่วน <code class="px-1.5 py-0.5 rounded bg-amber-100 font-mono">&lt;script&gt;</code> ให้เป็นลิงก์ <code class="px-1.5 py-0.5 rounded bg-amber-100 font-mono">/exec</code> ของคุณ เพื่อเชื่อมกับแท็บ <strong>keep event</strong> แบบเรียลไทม์ (ตอนนี้ระบบทำงานด้วย localStorage ชั่วคราว)
+    </div>
+
+    <!-- การ์ด KPI 5 ใบ -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4" aria-label="สรุปภาพรวม">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm col-span-2 sm:col-span-1">
+        <div class="text-xs font-medium text-slate-500 mb-1">ยอดรวม 3 วัน</div>
+        <div id="kpiTotal3Days" class="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">฿0</div>
+        <div class="text-[11px] text-slate-400 mt-1" id="kpiZoneNote">ทุกโซน</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 mb-1">ยอด 18 ธ.ค. 69</div>
+        <div id="kpiDay18" class="text-xl sm:text-2xl font-bold text-indigo-700 tabular-nums">฿0</div>
+        <div class="text-[11px] text-slate-400 mt-1">วันที่ 1</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 mb-1">ยอด 19 ธ.ค. 69</div>
+        <div id="kpiDay19" class="text-xl sm:text-2xl font-bold text-indigo-700 tabular-nums">฿0</div>
+        <div class="text-[11px] text-slate-400 mt-1">วันที่ 2</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 mb-1">ยอด 20 ธ.ค. 69</div>
+        <div id="kpiDay20" class="text-xl sm:text-2xl font-bold text-indigo-700 tabular-nums">฿0</div>
+        <div class="text-[11px] text-slate-400 mt-1">วันที่ 3</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm col-span-2 sm:col-span-1">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
+          <span>จำนวนร้านที่มีข้อมูล</span>
+          <span id="kpiRecordedPct" class="text-emerald-600 font-semibold">0%</span>
+        </div>
+        <div id="kpiRecordedCount" class="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">0 / 49</div>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-2">
+          <div id="kpiRecordedBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- แถบแจ้งจำนวนร้านที่กรองได้ -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs sm:text-sm text-slate-600">
+      <div id="resultCountText">กำลังโหลดรายชื่อร้านค้า...</div>
+      <div class="text-slate-500">
+        บันทึกแคชในเบราว์เซอร์อัตโนมัติ · กดปุ่ม <strong class="text-slate-700">บันทึก</strong> เพื่อส่งยอดขึ้น Google Sheets (ต้องใช้รหัส PIN)
+      </div>
+    </div>
+
+    <!-- มุมมองมือถือ: การ์ด -->
+    <section id="mobileCardsContainer" class="grid grid-cols-1 gap-3 md:hidden" aria-label="รายการร้านค้าแบบการ์ด"></section>
+
+    <!-- มุมมองเดสก์ท็อป: ตาราง -->
+    <section class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" aria-label="รายการร้านค้าแบบตาราง">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
+              <th class="py-3.5 px-4 w-14">#</th>
+              <th class="py-3.5 px-4">ชื่อร้านค้า</th>
+              <th class="py-3.5 px-4 w-32">โซน</th>
+              <th id="thSalesCol" class="py-3.5 px-4 w-72">ยอดขาย (บาท)</th>
+              <th class="py-3.5 px-4 w-36 text-right">รวม 3 วัน</th>
+            </tr>
+          </thead>
+          <tbody id="desktopTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- สถานะไม่พบร้านค้า -->
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+      <p class="text-slate-600 font-medium">ไม่พบร้านค้าที่ตรงกับคำค้นหาหรือตัวกรอง</p>
+      <button id="btnClearSearch" type="button" class="mt-3 px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+        ล้างตัวกรอง
+      </button>
+    </div>
+
+    <!-- ส่วนยอดสรุปส่งออกแยกเป็นรายร้าน -->
+    <section id="exportSummarySection" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" aria-label="ยอดสรุปส่งออกแยกเป็นรายร้าน">
+      <div class="px-4 sm:px-5 py-4 border-b border-slate-200 flex flex-col gap-3 bg-slate-50/70">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 id="exportSummaryTitle" class="text-base sm:text-lg font-bold text-slate-900">ยอดสรุปส่งออกแยกเป็นรายร้าน</h2>
+            <p id="exportSummarySubtitle" class="text-xs text-slate-500 mt-0.5">
+              แสดงเฉพาะร้านค้าที่มียอดขายตามเงื่อนไขที่เลือก
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
+            <button
+              id="btnSectionCopySummary"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition"
+            >
+              คัดลอกสรุปส่งเจ้าของงาน
+            </button>
+            <button
+              id="btnSectionExportCsv"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-50 transition"
+            >
+              ส่งออก CSV โซนที่เลือก
+            </button>
+          </div>
+        </div>
+
+        <!-- ตัวเลือกช่วงวันที่ + ตัวกรองโซนส่งออก + สวิตช์ซ่อนร้านที่ยังไม่มียอด -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="เลือกช่วงวันที่สรุปผล">
+            <span class="text-xs font-medium text-slate-500 mr-1">ช่วงวันที่:</span>
+            <button data-summary-day="18" class="summary-day-tab px-3 py-1.5 rounded-lg text-xs font-medium border transition">18 ธ.ค. 69</button>
+            <button data-summary-day="19" class="summary-day-tab px-3 py-1.5 rounded-lg text-xs font-medium border transition">19 ธ.ค. 69</button>
+            <button data-summary-day="20" class="summary-day-tab px-3 py-1.5 rounded-lg text-xs font-medium border transition">20 ธ.ค. 69</button>
+            <button data-summary-day="all" class="summary-day-tab px-3 py-1.5 rounded-lg text-xs font-medium border transition">สรุปทั้ง 3 วัน</button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-white border border-slate-200" role="tablist" aria-label="ตัวกรองโซนสำหรับส่งออก">
+              <button data-export-zone="ALL" class="export-zone-tab px-2.5 py-1 rounded-lg text-xs font-medium transition">ทั้งหมด</button>
+              <button data-export-zone="MU" class="export-zone-tab px-2.5 py-1 rounded-lg text-xs font-medium transition">Zone Mu</button>
+              <button data-export-zone="VINYL" class="export-zone-tab px-2.5 py-1 rounded-lg text-xs font-medium transition">Zone Vinyl</button>
+            </div>
+
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer select-none">
+              <input id="toggleHideZero" type="checkbox" checked class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+              <span>ซ่อนร้านที่ยังไม่มียอด (ยอดเป็น 0 / ยังไม่ถึง)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead id="exportSummaryTableHead"></thead>
+          <tbody id="exportSummaryTableBody" class="divide-y divide-slate-100"></tbody>
+          <tfoot id="exportSummaryTableFoot" class="bg-slate-900 text-white font-bold"></tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: ตั้งรหัส PIN ทีมงาน -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-slate-900">รหัส PIN สำหรับทีมงานแก้ไข</h2>
+        <button id="closePinModal" type="button" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        กรอกรหัส PIN ที่ตั้งไว้ใน Apps Script (Script Properties คีย์ <code class="px-1 py-0.5 bg-slate-100 rounded text-xs">EDITOR_PIN</code>) เพื่ออนุญาตให้บันทึกยอดขายและเพิ่มร้านค้าลงแท็บ <strong>keep event</strong>
+      </p>
+      <form id="pinForm" class="space-y-4">
+        <div>
+          <label for="pinInput" class="block text-sm font-medium text-slate-700 mb-1">รหัส PIN</label>
+          <input
+            id="pinInput"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="กรอกรหัส PIN..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+          />
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" id="clearPinBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 transition">
+            ล้าง PIN (โหมดดูอย่างเดียว)
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="cancelPinBtn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+              ปิด
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-amber-600 hover:bg-amber-700 transition">
+              บันทึกรหัส PIN
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: เพิ่มร้านค้าใหม่ -->
+  <div id="addShopModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-slate-900">เพิ่มร้านค้าใหม่</h2>
+        <button id="closeAddShopModal" type="button" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <form id="addShopForm" class="space-y-4">
+        <div>
+          <label for="newShopName" class="block text-sm font-medium text-slate-700 mb-1">ชื่อร้านค้า</label>
+          <input
+            id="newShopName"
+            type="text"
+            required
+            placeholder="เช่น ร้านไพ่พยากรณ์ / Vinyl Club"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+        <div>
+          <label for="newShopZone" class="block text-sm font-medium text-slate-700 mb-1">โซน</label>
+          <select
+            id="newShopZone"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="MU">Zone Mu</option>
+            <option value="VINYL">Zone Vinyl</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="cancelAddShop" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+            ยกเลิก
+          </button>
+          <button type="submit" id="submitAddShopBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition">
+            บันทึกร้านค้า
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: ยืนยันรีเซ็ตแคชในเครื่อง -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-6 space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">ล้างแคชหน้าจอในเครื่องนี้?</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        การดำเนินการนี้จะล้างข้อมูลที่เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น (<strong>ไม่ลบข้อมูลใน Google Sheets</strong>) หากเชื่อมต่อ API ไว้ ระบบจะโหลดข้อมูลล่าสุดจากชีตกลับมาใหม่
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancelReset" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          ยกเลิก
+        </button>
+        <button id="confirmReset" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">
+          ยืนยันล้างแคช
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: ตัวอย่างข้อความสรุปส่งเจ้าของงาน -->
+  <div id="summaryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-slate-900">สรุปยอดขายส่งเจ้าของงาน</h2>
+        <button id="closeSummaryModal" type="button" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <textarea
+        id="summaryTextarea"
+        rows="13"
+        readonly
+        class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-mono text-slate-800 focus:outline-none"
+      ></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button id="closeSummaryBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          ปิด
+        </button>
+        <button id="copyAgainBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition">
+          คัดลอกอีกครั้ง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast แจ้งเตือน -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden pointer-events-none">
+    <div id="toastInner" class="px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-slate-900"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // ตั้งค่าลิงก์ Google Apps Script Web App ของคุณตรงนี้
+      // (นำลิงก์ที่ลงท้ายด้วย /exec มาแทนที่ YOUR_DEPLOYMENT_ID)
+      // ============================================================
+      const API_URL = 'https://script.google.com/macros/s/AKfycbz7I1oJP-F_9Z3uvIfRX-2sY27p1u2pXP_CWdkbcz6HlGCF4IbvhmfpQKbVKoDFw5-N/exec';
+      const STORAGE_KEY = 'keepers_club_2026_sales_sheet_v2';
+      const PIN_STORAGE_KEY = 'keepers_club_2026_editor_pin';
+
+      const DAYS = ['18', '19', '20'];
+      const DAY_LABELS = {
+        '18': '18 ธ.ค. 69',
+        '19': '19 ธ.ค. 69',
+        '20': '20 ธ.ค. 69',
+        'all': 'สรุปทั้ง 3 วัน'
+      };
+      const DAY_TO_API_KEY = { '18': 'd18', '19': 'd19', '20': 'd20' };
+
+      // รายชื่อร้านค้าเริ่มต้นสำรอง (ใช้เมื่อยังไม่ได้เชื่อม API หรือโหลดออฟไลน์)
+      const INITIAL_SHOPS = [
+        ...[
+          'ตรีโลกา',
+          'Unique No1 Studio / Mumi',
+          'yinyang the cat',
+          'Whiz a Seer',
+          'MUMAYA (มุมายา)',
+          'stray cat tarot',
+          'นิมิต',
+          'สยามดวง',
+          'The Psychic',
+          '78 Stories Tarot & พระแม่ลักษมี',
+          "Atakito's Shop",
+          'มหาราณี by Pimstar',
+          'กะจุ๊กกะจิ๊ก แก๊งมหาเทพ',
+          'D & A Magic / ชนชั้นไพ่และพันธมิตร',
+          'บัญชาสวรรค์',
+          'Imaginee',
+          'สำนักพิมพ์บารมี',
+          'Muti-Mutiverse และ Enchanted Fate',
+          'Lovelune Deck',
+          'คชานันท์ ทาโรต์',
+          'สำนักวรัญญ์ ไพ่ออราเคิล',
+          'Jumbojian',
+          'GAJANAN',
+          'Tarokjoe',
+          'PAVANA by MORVANG',
+          'Zodiask'
+        ].map((name, idx) => ({ id: `ROW-${idx + 2}`, rowIndex: idx + 2, name, zone: 'MU' })),
+        ...[
+          'เสียงเพลงของโมไร',
+          'PPrecordsrecords',
+          '1034 REC.',
+          'AT FIRST SIGHT RECORD',
+          'COCONUT RECORDS',
+          'ร้านแผ่นเสียง',
+          'EARTHTONE',
+          'น้อง ท่าพระจันทร์',
+          'Echo and Sound Record',
+          'sassysoul.record',
+          'DP MUSICSTORE',
+          'BACKBOX',
+          'TX Audio',
+          'CHIVA RECORD',
+          'CAKE & VINYL SHOP',
+          "80'S RECORDS",
+          'Mango record',
+          'อานนท์ ซาวด์',
+          'Khlong Samwa Records',
+          'Stick up records',
+          'OAT CD&VINYL SHOP 51',
+          'Raphin',
+          'playloud'
+        ].map((name, idx) => ({ id: `ROW-${idx + 28}`, rowIndex: idx + 28, name, zone: 'VINYL' }))
+      ];
+
+      let state = {
+        activeDay: '18',        // '18' | '19' | '20' | 'all'
+        activeZone: 'ALL',      // 'ALL' | 'MU' | 'VINYL'
+        exportDay: '18',        // '18' | '19' | '20' | 'all'
+        exportZone: 'ALL',      // 'ALL' | 'MU' | 'VINYL'
+        hideZeroShops: true,
+        searchQuery: '',
+        shops: [],
+        records: {},
+        sheetConnected: false,
+        isSyncing: false
+      };
+
+      function isApiConfigured() {
+        return typeof API_URL === 'string' &&
+          API_URL.startsWith('https://script.google.com/') &&
+          !API_URL.includes('YOUR_DEPLOYMENT_ID');
+      }
+
+      function getEditorPin() {
+        try {
+          return sessionStorage.getItem(PIN_STORAGE_KEY) || '';
+        } catch {
+          return '';
+        }
+      }
+
+      function setEditorPin(pin) {
+        try {
+          if (pin) {
+            sessionStorage.setItem(PIN_STORAGE_KEY, pin);
+          } else {
+            sessionStorage.removeItem(PIN_STORAGE_KEY);
+          }
+        } catch (err) {
+          console.error('Failed to store PIN:', err);
+        }
+        updatePinButtonUi();
+      }
+
+      function updatePinButtonUi() {
+        const pin = getEditorPin();
+        const btn = document.getElementById('btnSetPin');
+        const label = document.getElementById('btnSetPinLabel');
+        if (!btn || !label) return;
+        if (pin) {
+          label.textContent = '🔓 พร้อมแก้ไข (ตั้ง PIN แล้ว)';
+          btn.className = 'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100 active:scale-[0.99] transition';
+        } else {
+          label.textContent = '🔒 ตั้งรหัส PIN';
+          btn.className = 'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 active:scale-[0.99] transition';
+        }
+      }
+
+      function updateSheetStatusUi() {
+        const badge = document.getElementById('sheetStatusBadge');
+        const hint = document.getElementById('apiHintBanner');
+        if (hint) {
+          hint.classList.toggle('hidden', isApiConfigured());
+        }
+        if (!badge) return;
+        if (state.isSyncing) {
+          badge.textContent = '↻ กำลังโหลดจากชีต...';
+          badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-200';
+        } else if (state.sheetConnected) {
+          badge.textContent = '● เชื่อมชีต keep event แล้ว';
+          badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+        } else if (isApiConfigured()) {
+          badge.textContent = '● ออฟไลน์ / กดโหลดจากชีต';
+          badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200';
+        } else {
+          badge.textContent = '● โหมดออฟไลน์ (localStorage)';
+          badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200';
+        }
+      }
+
+      function createDefaultRecords(shops) {
+        const records = {};
+        for (const shop of shops) {
+          records[shop.id] = { sales: { '18': null, '19': null, '20': null } };
+        }
+        return records;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            state.shops = INITIAL_SHOPS.map(s => ({ ...s }));
+            state.records = createDefaultRecords(state.shops);
+            saveState();
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          state.shops = Array.isArray(parsed.shops) && parsed.shops.length
+            ? parsed.shops
+            : INITIAL_SHOPS.map(s => ({ ...s }));
+          state.records = parsed.records && typeof parsed.records === 'object' ? parsed.records : {};
+          for (const shop of state.shops) {
+            if (!state.records[shop.id] || !state.records[shop.id].sales) {
+              state.records[shop.id] = { sales: { '18': null, '19': null, '20': null } };
+            }
+          }
+        } catch (err) {
+          console.error('Failed to load state:', err);
+          state.shops = INITIAL_SHOPS.map(s => ({ ...s }));
+          state.records = createDefaultRecords(state.shops);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            shops: state.shops,
+            records: state.records
+          }));
+        } catch (err) {
+          console.error('Failed to save state:', err);
+        }
+      }
+
+      // ============================================================
+      // API: โหลดและบันทึกข้อมูลกับ Google Apps Script (แท็บ keep event)
+      // ============================================================
+      async function syncFromSheet(showFeedback = true) {
+        if (!isApiConfigured()) {
+          updateSheetStatusUi();
+          if (showFeedback) {
+            showToast('กรุณาแก้ค่า API_URL ในโค้ดก่อนเชื่อมชีต', 'error');
+          }
+          return false;
+        }
+
+        state.isSyncing = true;
+        updateSheetStatusUi();
+        const syncBtn = document.getElementById('btnSyncSheet');
+        if (syncBtn) syncBtn.disabled = true;
+
+        try {
+          const res = await fetch(`${API_URL}?action=read&_t=${Date.now()}`, { cache: 'no-store' });
+          const json = await res.json();
+          if (!json.ok) {
+            throw new Error(json.error || 'ไม่สามารถอ่านข้อมูลจากชีตได้');
+          }
+
+          const rows = Array.isArray(json.data) ? json.data : [];
+          state.shops = rows.map(r => ({
+            id: `ROW-${r.rowIndex}`,
+            rowIndex: Number(r.rowIndex),
+            name: String(r.name || '').trim(),
+            zone: String(r.zone || '').toUpperCase().includes('VINYL') ? 'VINYL' : 'MU'
+          }));
+
+          state.records = {};
+          for (const r of rows) {
+            const id = `ROW-${r.rowIndex}`;
+            state.records[id] = {
+              sales: {
+                '18': r.d18 === '' || r.d18 === null || r.d18 === undefined ? null : Number(r.d18),
+                '19': r.d19 === '' || r.d19 === null || r.d19 === undefined ? null : Number(r.d19),
+                '20': r.d20 === '' || r.d20 === null || r.d20 === undefined ? null : Number(r.d20)
+              }
+            };
+          }
+
+          state.sheetConnected = true;
+          saveState();
+          renderAll();
+          if (showFeedback) {
+            showToast(`โหลดข้อมูลจากชีต keep event สำเร็จ (${state.shops.length} ร้าน)`);
+          }
+          return true;
+        } catch (err) {
+          console.error('Sync failed:', err);
+          state.sheetConnected = false;
+          if (showFeedback) {
+            showToast(`โหลดจากชีตไม่สำเร็จ: ${err.message}`, 'error');
+          }
+          return false;
+        } finally {
+          state.isSyncing = false;
+          if (syncBtn) syncBtn.disabled = false;
+          updateSheetStatusUi();
+        }
+      }
+
+      async function pushSalesToSheet(shop, day, amount) {
+        if (!isApiConfigured()) {
+          return { offline: true };
+        }
+        const pin = getEditorPin();
+        if (!pin) {
+          openModal('pinModal');
+          throw new Error('กรุณากรอกรหัส PIN ก่อนบันทึก');
+        }
+        if (!shop || !shop.rowIndex) {
+          throw new Error('ไม่พบเลขแถวของร้านในชีต กรุณากดโหลดจากชีตก่อน');
+        }
+
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'updateSales',
+            rowIndex: shop.rowIndex,
+            day: DAY_TO_API_KEY[day],
+            amount: Number(amount) || 0,
+            pin
+          })
+        });
+        const json = await res.json();
+        if (!json.ok) {
+          if (String(json.error || '').includes('PIN')) {
+            setEditorPin('');
+            openModal('pinModal');
+          }
+          throw new Error(json.error || 'บันทึกลงชีตไม่สำเร็จ');
+        }
+        state.sheetConnected = true;
+        updateSheetStatusUi();
+        return json;
+      }
+
+      async function pushNewShopToSheet(name, zoneLabel) {
+        if (!isApiConfigured()) {
+          return { offline: true };
+        }
+        const pin = getEditorPin();
+        if (!pin) {
+          openModal('pinModal');
+          throw new Error('กรุณากรอกรหัส PIN ก่อนเพิ่มร้าน');
+        }
+
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'addShop',
+            name,
+            zone: zoneLabel,
+            pin
+          })
+        });
+        const json = await res.json();
+        if (!json.ok) {
+          if (String(json.error || '').includes('PIN')) {
+            setEditorPin('');
+            openModal('pinModal');
+          }
+          throw new Error(json.error || 'เพิ่มร้านลงชีตไม่สำเร็จ');
+        }
+        state.sheetConnected = true;
+        updateSheetStatusUi();
+        return json;
+      }
+
+      let toastTimer = null;
+      function showToast(message, type = 'success') {
+        const toast = document.getElementById('toast');
+        const inner = document.getElementById('toastInner');
+        inner.textContent = message;
+        inner.className = 'px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white ' +
+          (type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-indigo-600' : 'bg-slate-900');
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2800);
+      }
+
+      function formatBaht(num) {
+        return '฿' + (Number(num) || 0).toLocaleString('th-TH', { maximumFractionDigits: 0 });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getShopDaySales(shopId, day) {
+        const rec = state.records[shopId];
+        if (!rec || !rec.sales) return 0;
+        return Number(rec.sales[day]) || 0;
+      }
+
+      function getShopTotal3Days(shopId) {
+        return DAYS.reduce((sum, d) => sum + getShopDaySales(shopId, d), 0);
+      }
+
+function hasShopSalesForDay(shopId, day) {
+  const rec = state.records[shopId];
+  if (!rec || !rec.sales) return false;
+  if (day === 'all') {
+    return DAYS.some(d => rec.sales[d] !== null && rec.sales[d] !== '' && rec.sales[d] !== undefined);
+  }
+  const v = rec.sales[day];
+  return v !== null && v !== '' && v !== undefined;
+}
+
+function isShopRecordedForActiveDay(shopId) {
+  const rec = state.records[shopId];
+  if (!rec || !rec.sales) return false;
+  if (state.activeDay === 'all') {
+    return DAYS.some(d => rec.sales[d] !== null && rec.sales[d] !== '' && rec.sales[d] !== undefined);
+  }
+  const v = rec.sales[state.activeDay];
+  return v !== null && v !== '' && v !== undefined;
+}
+
+      function getFilteredShops() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.shops.filter(shop => {
+          if (state.activeZone !== 'ALL' && shop.zone !== state.activeZone) return false;
+          if (q && !shop.name.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function getExportShops() {
+        return state.shops.filter(shop => {
+          if (state.exportZone !== 'ALL' && shop.zone !== state.exportZone) return false;
+          if (state.hideZeroShops && !hasShopSalesForDay(shop.id, state.exportDay)) return false;
+          return true;
+        });
+      }
+
+      function zoneBadgeHtml(zone) {
+        if (zone === 'MU') {
+          return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">Zone Mu</span>';
+        }
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Zone Vinyl</span>';
+      }
+
+      function renderTabs() {
+        document.querySelectorAll('.day-tab').forEach(btn => {
+          const isActive = btn.dataset.day === state.activeDay;
+          btn.className = 'day-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border ' +
+            (isActive
+              ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50');
+        });
+
+        document.querySelectorAll('.zone-tab').forEach(btn => {
+          const isActive = btn.dataset.zone === state.activeZone;
+          btn.className = 'zone-tab px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition ' +
+            (isActive
+              ? 'bg-white text-slate-900 shadow-xs font-semibold'
+              : 'text-slate-600 hover:text-slate-900');
+        });
+
+        document.querySelectorAll('.summary-day-tab').forEach(btn => {
+          const isActive = btn.dataset.summaryDay === state.exportDay;
+          btn.className = 'summary-day-tab px-3 py-1.5 rounded-lg text-xs font-medium border transition ' +
+            (isActive
+              ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50');
+        });
+
+        document.querySelectorAll('.export-zone-tab').forEach(btn => {
+          const isActive = btn.dataset.exportZone === state.exportZone;
+          btn.className = 'export-zone-tab px-2.5 py-1 rounded-lg text-xs font-medium transition ' +
+            (isActive
+              ? 'bg-slate-900 text-white font-semibold'
+              : 'text-slate-600 hover:text-slate-900');
+        });
+
+        const thSalesCol = document.getElementById('thSalesCol');
+        if (thSalesCol) {
+          thSalesCol.textContent = state.activeDay === 'all'
+            ? 'ยอดขายรายวัน (18 / 19 / 20)'
+            : `ยอดขาย (${DAY_LABELS[state.activeDay]})`;
+        }
+      }
+
+      function renderKpis() {
+        const zoneShops = state.activeZone === 'ALL'
+          ? state.shops
+          : state.shops.filter(s => s.zone === state.activeZone);
+
+        const total3 = zoneShops.reduce((sum, s) => sum + getShopTotal3Days(s.id), 0);
+        const d18 = zoneShops.reduce((sum, s) => sum + getShopDaySales(s.id, '18'), 0);
+        const d19 = zoneShops.reduce((sum, s) => sum + getShopDaySales(s.id, '19'), 0);
+        const d20 = zoneShops.reduce((sum, s) => sum + getShopDaySales(s.id, '20'), 0);
+
+const recordedCount = zoneShops.filter(s => {
+  const rec = state.records[s.id];
+  if (!rec || !rec.sales) return false;
+  return DAYS.some(d => rec.sales[d] !== null && rec.sales[d] !== '' && rec.sales[d] !== undefined);
+}).length;
+
+
+
+        const pct = zoneShops.length ? Math.round((recordedCount / zoneShops.length) * 100) : 0;
+
+        document.getElementById('kpiZoneNote').textContent =
+          state.activeZone === 'ALL' ? 'ทุกโซน' : state.activeZone === 'MU' ? 'Zone Mu' : 'Zone Vinyl';
+        document.getElementById('kpiTotal3Days').textContent = formatBaht(total3);
+        document.getElementById('kpiDay18').textContent = formatBaht(d18);
+        document.getElementById('kpiDay19').textContent = formatBaht(d19);
+        document.getElementById('kpiDay20').textContent = formatBaht(d20);
+        document.getElementById('kpiRecordedCount').textContent = `${recordedCount} / ${zoneShops.length}`;
+        document.getElementById('kpiRecordedPct').textContent = `${pct}%`;
+        document.getElementById('kpiRecordedBar').style.width = `${pct}%`;
+      }
+
+      function renderSavedBadgeHtml(shopId) {
+        const recorded = isShopRecordedForActiveDay(shopId);
+        return `
+          <span
+            data-saved-badge="${shopId}"
+            class="${recorded ? 'inline-flex' : 'hidden'} items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200"
+          >
+            ✓ บันทึกแล้ว
+          </span>
+        `;
+      }
+
+      function renderSalesEditorHtml(shop) {
+        const rec = state.records[shop.id] || { sales: {} };
+        if (state.activeDay === 'all') {
+          return `
+            <div class="space-y-2">
+              <div class="grid grid-cols-3 gap-1.5">
+                ${DAYS.map(d => {
+                  const val = rec.sales[d] === null || rec.sales[d] === undefined ? '' : rec.sales[d];
+                  return `
+                    <div>
+                      <label class="block text-[10px] text-slate-400 mb-0.5">${d} ธ.ค.</label>
+                      <input
+                        type="number"
+                        min="0"
+                        step="1"
+                        value="${val}"
+                        placeholder="0"
+                        data-shop-id="${shop.id}"
+                        data-day="${d}"
+                        class="sales-input w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      />
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <button
+                type="button"
+                data-save-all-shop="${shop.id}"
+                class="save-all-btn w-full py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white transition"
+              >
+                บันทึก
+              </button>
+            </div>
+          `;
+        }
+
+        const val = rec.sales[state.activeDay] === null || rec.sales[state.activeDay] === undefined ? '' : rec.sales[state.activeDay];
+        return `
+          <div class="flex items-center gap-1.5">
+            <input
+              type="number"
+              min="0"
+              step="1"
+              value="${val}"
+              placeholder="กรอกยอดขาย"
+              data-shop-id="${shop.id}"
+              data-day="${state.activeDay}"
+              class="sales-input w-full px-3 py-1.5 rounded-xl border border-slate-300 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <button
+              type="button"
+              data-save-shop="${shop.id}"
+              class="save-sales-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white transition"
+            >
+              บันทึก
+            </button>
+          </div>
+        `;
+      }
+
+      function renderShops() {
+        const filtered = getFilteredShops();
+        document.getElementById('resultCountText').textContent =
+          `แสดง ${filtered.length} จาก ${state.shops.length} ร้านค้า`;
+
+        const emptyState = document.getElementById('emptyState');
+        const tableBody = document.getElementById('desktopTableBody');
+        const cardsContainer = document.getElementById('mobileCardsContainer');
+
+        if (filtered.length === 0) {
+          emptyState.classList.remove('hidden');
+          tableBody.innerHTML = '';
+          cardsContainer.innerHTML = '';
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        tableBody.innerHTML = filtered.map((shop, idx) => {
+          const total3 = getShopTotal3Days(shop.id);
+          return `
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-3.5 px-4 text-slate-400 font-medium tabular-nums">${idx + 1}</td>
+              <td class="py-3.5 px-4">
+                <div class="font-semibold text-slate-900">${escapeHtml(shop.name)}</div>
+                <div class="mt-1">${renderSavedBadgeHtml(shop.id)}</div>
+              </td>
+              <td class="py-3.5 px-4">${zoneBadgeHtml(shop.zone)}</td>
+              <td class="py-3.5 px-4">${renderSalesEditorHtml(shop)}</td>
+              <td class="py-3.5 px-4 text-right font-bold text-slate-900 tabular-nums" data-total-shop="${shop.id}">${formatBaht(total3)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        cardsContainer.innerHTML = filtered.map((shop, idx) => {
+          const total3 = getShopTotal3Days(shop.id);
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="text-xs font-medium text-slate-400">#${idx + 1}</span>
+                    ${zoneBadgeHtml(shop.zone)}
+                    ${renderSavedBadgeHtml(shop.id)}
+                  </div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug break-words">${escapeHtml(shop.name)}</h3>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-[11px] text-slate-400">รวม 3 วัน</div>
+                  <div class="text-sm font-bold text-slate-900 tabular-nums" data-total-shop="${shop.id}">${formatBaht(total3)}</div>
+                </div>
+              </div>
+              <div>${renderSalesEditorHtml(shop)}</div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderExportSummaryTable() {
+        const titleEl = document.getElementById('exportSummaryTitle');
+        const subtitleEl = document.getElementById('exportSummarySubtitle');
+        const thead = document.getElementById('exportSummaryTableHead');
+        const tbody = document.getElementById('exportSummaryTableBody');
+        const tfoot = document.getElementById('exportSummaryTableFoot');
+
+        const isAllDays = state.exportDay === 'all';
+        const zoneText = state.exportZone === 'ALL' ? 'ทุกโซน' : state.exportZone === 'MU' ? 'Zone Mu' : 'Zone Vinyl';
+
+        titleEl.textContent = `ยอดสรุปส่งออกแยกเป็นรายร้าน (${DAY_LABELS[state.exportDay]} · ${zoneText})`;
+        subtitleEl.textContent = state.hideZeroShops
+          ? 'กำลังซ่อนร้านที่ยังไม่มียอดขาย (ยอดเป็น 0 / ยังไม่ถึง)'
+          : 'กำลังแสดงทุกร้านค้าในโซนที่เลือก (รวมร้านที่ยอดเป็น 0)';
+
+        if (isAllDays) {
+          thead.innerHTML = `
+            <tr class="bg-slate-100 border-b border-slate-200 text-xs font-semibold text-slate-700 whitespace-nowrap">
+              <th class="py-3 px-3">Zone</th>
+              <th class="py-3 px-3 w-12">#</th>
+              <th class="py-3 px-3">ชื่อร้าน</th>
+              <th class="py-3 px-3 text-right">18 ธ.ค. 69</th>
+              <th class="py-3 px-3 text-right">19 ธ.ค. 69</th>
+              <th class="py-3 px-3 text-right">20 ธ.ค. 69</th>
+              <th class="py-3 px-3 text-right">รวม 3 วัน</th>
+            </tr>
+          `;
+        } else {
+          thead.innerHTML = `
+            <tr class="bg-slate-100 border-b border-slate-200 text-xs font-semibold text-slate-700 whitespace-nowrap">
+              <th class="py-3 px-3">Zone</th>
+              <th class="py-3 px-3 w-12">#</th>
+              <th class="py-3 px-3">ชื่อร้าน</th>
+              <th class="py-3 px-3 text-right">ยอด (${DAY_LABELS[state.exportDay]})</th>
+              <th class="py-3 px-3 text-right">รวม 3 วัน</th>
+            </tr>
+          `;
+        }
+
+        const shops = getExportShops();
+        const colSpan = isAllDays ? 7 : 5;
+
+        if (shops.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="${colSpan}" class="py-6 px-4 text-center text-slate-500">
+                ไม่มีร้านค้าที่มียอดขายตามเงื่อนไขที่เลือก
+              </td>
+            </tr>
+          `;
+          tfoot.innerHTML = '';
+          return;
+        }
+
+        let sum18 = 0, sum19 = 0, sum20 = 0, sumTotal = 0, sumSelected = 0;
+
+        tbody.innerHTML = shops.map((shop, i) => {
+          const s18 = getShopDaySales(shop.id, '18');
+          const s19 = getShopDaySales(shop.id, '19');
+          const s20 = getShopDaySales(shop.id, '20');
+          const total = s18 + s19 + s20;
+          const selected = isAllDays ? total : getShopDaySales(shop.id, state.exportDay);
+
+          sum18 += s18;
+          sum19 += s19;
+          sum20 += s20;
+          sumTotal += total;
+          sumSelected += selected;
+
+          if (isAllDays) {
+            return `
+              <tr class="hover:bg-slate-50/80 whitespace-nowrap">
+                <td class="py-2.5 px-3">${zoneBadgeHtml(shop.zone)}</td>
+                <td class="py-2.5 px-3 text-slate-400 tabular-nums">${i + 1}</td>
+                <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(shop.name)}</td>
+                <td class="py-2.5 px-3 text-right tabular-nums">${formatBaht(s18)}</td>
+                <td class="py-2.5 px-3 text-right tabular-nums">${formatBaht(s19)}</td>
+                <td class="py-2.5 px-3 text-right tabular-nums">${formatBaht(s20)}</td>
+                <td class="py-2.5 px-3 text-right font-bold text-slate-900 tabular-nums">${formatBaht(total)}</td>
+              </tr>
+            `;
+          }
+
+          return `
+            <tr class="hover:bg-slate-50/80 whitespace-nowrap">
+              <td class="py-2.5 px-3">${zoneBadgeHtml(shop.zone)}</td>
+              <td class="py-2.5 px-3 text-slate-400 tabular-nums">${i + 1}</td>
+              <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(shop.name)}</td>
+              <td class="py-2.5 px-3 text-right font-bold text-slate-900 tabular-nums">${formatBaht(selected)}</td>
+              <td class="py-2.5 px-3 text-right text-slate-500 tabular-nums">${formatBaht(total)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        if (isAllDays) {
+          tfoot.innerHTML = `
+            <tr class="whitespace-nowrap">
+              <td colspan="3" class="py-3 px-3">รวมทั้งหมด (${shops.length} ร้าน)</td>
+              <td class="py-3 px-3 text-right tabular-nums">${formatBaht(sum18)}</td>
+              <td class="py-3 px-3 text-right tabular-nums">${formatBaht(sum19)}</td>
+              <td class="py-3 px-3 text-right tabular-nums">${formatBaht(sum20)}</td>
+              <td class="py-3 px-3 text-right tabular-nums text-emerald-300">${formatBaht(sumTotal)}</td>
+            </tr>
+          `;
+        } else {
+          tfoot.innerHTML = `
+            <tr class="whitespace-nowrap">
+              <td colspan="3" class="py-3 px-3">รวมทั้งหมด (${shops.length} ร้าน)</td>
+              <td class="py-3 px-3 text-right tabular-nums text-emerald-300">${formatBaht(sumSelected)}</td>
+              <td class="py-3 px-3 text-right tabular-nums">${formatBaht(sumTotal)}</td>
+            </tr>
+          `;
+        }
+      }
+
+      function updateSalesValueLocal(shopId, day, rawValue) {
+        const rec = state.records[shopId] || { sales: { '18': null, '19': null, '20': null } };
+        const trimmed = String(rawValue ?? '').trim();
+        rec.sales[day] = trimmed === '' ? null : Math.max(0, Number(trimmed) || 0);
+        state.records[shopId] = rec;
+        saveState();
+
+        const total3 = getShopTotal3Days(shopId);
+        document.querySelectorAll(`[data-total-shop="${shopId}"]`).forEach(el => {
+          el.textContent = formatBaht(total3);
+        });
+
+        const recorded = isShopRecordedForActiveDay(shopId);
+        document.querySelectorAll(`[data-saved-badge="${shopId}"]`).forEach(el => {
+          el.classList.toggle('hidden', !recorded);
+          el.classList.toggle('inline-flex', recorded);
+        });
+
+        renderKpis();
+        renderExportSummaryTable();
+        return rec.sales[day] || 0;
+      }
+
+      function flashSaveButton(btn, text = '✓ บันทึกแล้ว') {
+        if (!btn) return;
+        const originalText = 'บันทึก';
+        btn.textContent = text;
+        btn.classList.remove('bg-indigo-50', 'text-indigo-700', 'border-indigo-200', 'hover:bg-indigo-600', 'hover:text-white');
+        btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+        clearTimeout(btn._resetTimer);
+        btn._resetTimer = setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+          btn.classList.add('bg-indigo-50', 'text-indigo-700', 'border-indigo-200', 'hover:bg-indigo-600', 'hover:text-white');
+        }, 1800);
+      }
+
+      function buildSummaryText() {
+        const isAllDays = state.exportDay === 'all';
+        const shops = getExportShops();
+        const zoneText = state.exportZone === 'ALL' ? 'ทุกโซน' : state.exportZone === 'MU' ? 'ZONE MU' : 'ZONE VINYL';
+
+        const lines = [
+          `📊 รายงานยอดขาย THE MALL LIFESTORE KEEPERS CLUB 2026`,
+          `ช่วงวันที่: ${DAY_LABELS[state.exportDay]} · โซน: ${zoneText}`,
+          state.hideZeroShops ? `ตัวกรอง: เฉพาะร้านที่มียอดขาย (${shops.length} ร้าน)` : `ตัวกรอง: ทุกร้าน (${shops.length} ร้าน)`,
+          `================================`
+        ];
+
+        if (shops.length === 0) {
+          lines.push('ไม่มีร้านค้าที่มียอดขายตามเงื่อนไขที่เลือก');
+          return lines.join('\n');
+        }
+
+        const zoneOrder = state.exportZone === 'ALL' ? ['MU', 'VINYL'] : [state.exportZone];
+        let grandSelected = 0;
+
+        for (const zCode of zoneOrder) {
+          const zShops = shops.filter(s => s.zone === zCode);
+          if (zShops.length === 0) continue;
+
+          lines.push(`\n🏷️ ${zCode === 'MU' ? 'ZONE MU' : 'ZONE VINYL'} (${zShops.length} ร้าน)`);
+          let zSum = 0;
+
+          zShops.forEach((shop, idx) => {
+            const s18 = getShopDaySales(shop.id, '18');
+            const s19 = getShopDaySales(shop.id, '19');
+            const s20 = getShopDaySales(shop.id, '20');
+            const total = s18 + s19 + s20;
+
+            if (isAllDays) {
+              zSum += total;
+              lines.push(`${idx + 1}. ${shop.name}: 18=${formatBaht(s18)} | 19=${formatBaht(s19)} | 20=${formatBaht(s20)} | รวม=${formatBaht(total)}`);
+            } else {
+              const dayVal = getShopDaySales(shop.id, state.exportDay);
+              zSum += dayVal;
+              lines.push(`${idx + 1}. ${shop.name}: ${formatBaht(dayVal)}`);
+            }
+          });
+
+          grandSelected += zSum;
+          lines.push(`รวม ${zCode === 'MU' ? 'ZONE MU' : 'ZONE VINYL'}: ${formatBaht(zSum)}`);
+        }
+
+        lines.push(`\n================================`);
+        lines.push(`รวมทั้งสิ้น (${DAY_LABELS[state.exportDay]}): ${formatBaht(grandSelected)}`);
+        return lines.join('\n');
+      }
+
+      function copySummaryToClipboard() {
+        const text = buildSummaryText();
+        const textarea = document.getElementById('summaryTextarea');
+        textarea.value = text;
+
+        let copied = false;
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.focus();
+          temp.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(temp);
+        } catch (err) {
+          console.error('Copy failed:', err);
+        }
+
+        if (copied) {
+          showToast(`คัดลอกสรุป (${DAY_LABELS[state.exportDay]}) เรียบร้อยแล้ว`);
+        } else {
+          openModal('summaryModal');
+          textarea.focus();
+          textarea.select();
+        }
+      }
+
+      function exportSelectedCsv() {
+        const isAllDays = state.exportDay === 'all';
+        const shops = getExportShops();
+        const headers = isAllDays
+          ? ['Zone', 'ลำดับ', 'ชื่อร้าน', '18 ธ.ค. 69', '19 ธ.ค. 69', '20 ธ.ค. 69', 'รวม 3 วัน']
+          : ['Zone', 'ลำดับ', 'ชื่อร้าน', `ยอด ${DAY_LABELS[state.exportDay]}`, 'รวม 3 วัน'];
+
+        let sum18 = 0, sum19 = 0, sum20 = 0, sumTotal = 0, sumSelected = 0;
+        const rows = shops.map((shop, i) => {
+          const s18 = getShopDaySales(shop.id, '18');
+          const s19 = getShopDaySales(shop.id, '19');
+          const s20 = getShopDaySales(shop.id, '20');
+          const total = s18 + s19 + s20;
+          const selected = isAllDays ? total : getShopDaySales(shop.id, state.exportDay);
+
+          sum18 += s18;
+          sum19 += s19;
+          sum20 += s20;
+          sumTotal += total;
+          sumSelected += selected;
+
+          if (isAllDays) {
+            return [shop.zone === 'MU' ? 'Zone Mu' : 'Zone Vinyl', i + 1, shop.name, s18, s19, s20, total];
+          }
+          return [shop.zone === 'MU' ? 'Zone Mu' : 'Zone Vinyl', i + 1, shop.name, selected, total];
+        });
+
+        if (isAllDays) {
+          rows.push(['ทั้งหมด', '', `รวม (${shops.length} ร้าน)`, sum18, sum19, sum20, sumTotal]);
+        } else {
+          rows.push(['ทั้งหมด', '', `รวม (${shops.length} ร้าน)`, sumSelected, sumTotal]);
+        }
+
+        const csvContent = '\uFEFF' + [headers, ...rows]
+          .map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+          .join('\r\n');
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `keepers_club_2026_${state.exportDay}_${state.exportZone.toLowerCase()}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('ส่งออกไฟล์ CSV เรียบร้อยแล้ว');
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function renderAll() {
+        renderTabs();
+        renderKpis();
+        renderShops();
+        renderExportSummaryTable();
+        updatePinButtonUi();
+        updateSheetStatusUi();
+      }
+
+      function bindEvents() {
+        // ปุ่มโหลดจากชีต & ตั้งค่า PIN
+        document.getElementById('btnSyncSheet').addEventListener('click', () => syncFromSheet(true));
+        document.getElementById('btnSetPin').addEventListener('click', () => {
+          document.getElementById('pinInput').value = getEditorPin();
+          openModal('pinModal');
+          document.getElementById('pinInput').focus();
+        });
+        document.getElementById('closePinModal').addEventListener('click', () => closeModal('pinModal'));
+        document.getElementById('cancelPinBtn').addEventListener('click', () => closeModal('pinModal'));
+        document.getElementById('clearPinBtn').addEventListener('click', () => {
+          setEditorPin('');
+          closeModal('pinModal');
+          showToast('ล้าง PIN แล้ว (กลับสู่โหมดดูอย่างเดียว)', 'info');
+        });
+        document.getElementById('pinForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const pin = document.getElementById('pinInput').value.trim();
+          if (!pin) {
+            showToast('กรุณากรอกรหัส PIN', 'error');
+            return;
+          }
+          setEditorPin(pin);
+          closeModal('pinModal');
+          showToast('บันทึกรหัส PIN สำหรับเซสชันนี้แล้ว');
+        });
+
+        document.querySelectorAll('.day-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeDay = btn.dataset.day;
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll('.zone-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeZone = btn.dataset.zone;
+            state.exportZone = btn.dataset.zone;
+            renderAll();
+          });
+        });
+
+        document.querySelectorAll('.summary-day-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.exportDay = btn.dataset.summaryDay;
+            renderTabs();
+            renderExportSummaryTable();
+          });
+        });
+
+        document.querySelectorAll('.export-zone-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.exportZone = btn.dataset.exportZone;
+            renderTabs();
+            renderExportSummaryTable();
+          });
+        });
+
+        document.getElementById('toggleHideZero').addEventListener('change', e => {
+          state.hideZeroShops = Boolean(e.target.checked);
+          renderExportSummaryTable();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', e => {
+          state.searchQuery = e.target.value;
+          renderShops();
+        });
+
+        document.getElementById('btnClearSearch').addEventListener('click', () => {
+          state.searchQuery = '';
+          state.activeZone = 'ALL';
+          document.getElementById('searchInput').value = '';
+          renderAll();
+        });
+
+        const handleInput = e => {
+          if (e.target.classList.contains('sales-input')) {
+            updateSalesValueLocal(e.target.dataset.shopId, e.target.dataset.day, e.target.value);
+          }
+        };
+
+        const handleClick = async e => {
+          const saveBtn = e.target.closest('.save-sales-btn');
+          if (saveBtn) {
+            const shopId = saveBtn.dataset.saveShop;
+            const input = saveBtn.parentElement?.querySelector('.sales-input');
+            const shop = state.shops.find(s => s.id === shopId);
+            if (!input || !shop) return;
+
+            const amount = updateSalesValueLocal(shopId, input.dataset.day, input.value);
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'กำลังบันทึก...';
+            try {
+              const res = await pushSalesToSheet(shop, input.dataset.day, amount);
+              if (res && res.offline) {
+                showToast(`บันทึก "${shop.name}" ลงเครื่องแล้ว (ยังไม่ได้ตั้ง API_URL)`, 'info');
+                flashSaveButton(saveBtn, '✓ บันทึกในเครื่อง');
+              } else {
+                showToast(`บันทึกลงชีต keep event: "${shop.name}" เรียบร้อยแล้ว`);
+                flashSaveButton(saveBtn, '✓ บันทึกลงชีตแล้ว');
+              }
+            } catch (err) {
+              showToast(err.message, 'error');
+              saveBtn.textContent = 'บันทึก';
+            } finally {
+              saveBtn.disabled = false;
+            }
+            return;
+          }
+
+          const saveAllBtn = e.target.closest('.save-all-btn');
+          if (saveAllBtn) {
+            const shopId = saveAllBtn.dataset.saveAllShop;
+            const container = saveAllBtn.parentElement;
+            const shop = state.shops.find(s => s.id === shopId);
+            if (!container || !shop) return;
+
+            const inputs = Array.from(container.querySelectorAll('.sales-input'));
+            const updates = inputs.map(input => ({
+              day: input.dataset.day,
+              amount: updateSalesValueLocal(shopId, input.dataset.day, input.value)
+            }));
+
+            saveAllBtn.disabled = true;
+            saveAllBtn.textContent = 'กำลังบันทึก...';
+            try {
+              if (!isApiConfigured()) {
+                showToast(`บันทึก "${shop.name}" (ทั้ง 3 วัน) ลงเครื่องแล้ว`, 'info');
+                flashSaveButton(saveAllBtn, '✓ บันทึกในเครื่อง');
+              } else {
+                for (const u of updates) {
+                  await pushSalesToSheet(shop, u.day, u.amount);
+                }
+                showToast(`บันทึก "${shop.name}" (ทั้ง 3 วัน) ลงชีตเรียบร้อยแล้ว`);
+                flashSaveButton(saveAllBtn, '✓ บันทึกลงชีตแล้ว');
+              }
+            } catch (err) {
+              showToast(err.message, 'error');
+              saveAllBtn.textContent = 'บันทึก';
+            } finally {
+              saveAllBtn.disabled = false;
+            }
+          }
+        };
+
+        ['desktopTableBody', 'mobileCardsContainer'].forEach(id => {
+          const el = document.getElementById(id);
+          el.addEventListener('input', handleInput);
+          el.addEventListener('click', handleClick);
+        });
+
+        // เพิ่มร้านค้าใหม่
+        document.getElementById('btnAddShop').addEventListener('click', () => {
+          document.getElementById('newShopName').value = '';
+          openModal('addShopModal');
+          document.getElementById('newShopName').focus();
+        });
+        document.getElementById('closeAddShopModal').addEventListener('click', () => closeModal('addShopModal'));
+        document.getElementById('cancelAddShop').addEventListener('click', () => closeModal('addShopModal'));
+
+        document.getElementById('addShopForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const name = document.getElementById('newShopName').value.trim();
+          const zone = document.getElementById('newShopZone').value;
+          const zoneLabel = zone === 'VINYL' ? 'Zone Vinyl' : 'Zone Mu';
+          if (!name) return;
+
+          const submitBtn = document.getElementById('submitAddShopBtn');
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'กำลังบันทึก...';
+
+          try {
+            if (isApiConfigured()) {
+              await pushNewShopToSheet(name, zoneLabel);
+              await syncFromSheet(false);
+              closeModal('addShopModal');
+              showToast(`เพิ่มร้าน "${name}" ลงชีต keep event เรียบร้อยแล้ว`);
+            } else {
+              const id = `LOCAL-${Date.now()}`;
+              state.shops.push({ id, rowIndex: null, name, zone });
+              state.records[id] = { sales: { '18': null, '19': null, '20': null } };
+              saveState();
+              closeModal('addShopModal');
+              renderAll();
+              showToast(`เพิ่มร้าน "${name}" ในเครื่องแล้ว (ยังไม่เชื่อม API)`, 'info');
+            }
+          } catch (err) {
+            showToast(err.message, 'error');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'บันทึกร้านค้า';
+          }
+        });
+
+        // คัดลอกสรุปส่งเจ้าของงาน
+        document.getElementById('btnCopySummary').addEventListener('click', copySummaryToClipboard);
+        document.getElementById('btnSectionCopySummary').addEventListener('click', copySummaryToClipboard);
+        document.getElementById('closeSummaryModal').addEventListener('click', () => closeModal('summaryModal'));
+        document.getElementById('closeSummaryBtn').addEventListener('click', () => closeModal('summaryModal'));
+        document.getElementById('copyAgainBtn').addEventListener('click', () => {
+          const textarea = document.getElementById('summaryTextarea');
+          textarea.focus();
+          textarea.select();
+          document.execCommand('copy');
+          showToast('คัดลอกข้อความสรุปแล้ว');
+        });
+
+        // ส่งออก CSV
+        document.getElementById('btnExportSelectedCsv').addEventListener('click', exportSelectedCsv);
+        document.getElementById('btnSectionExportCsv').addEventListener('click', exportSelectedCsv);
+
+        // รีเซ็ตแคชในเครื่อง
+        document.getElementById('btnResetData').addEventListener('click', () => openModal('resetModal'));
+        document.getElementById('cancelReset').addEventListener('click', () => closeModal('resetModal'));
+        document.getElementById('confirmReset').addEventListener('click', async () => {
+          localStorage.removeItem(STORAGE_KEY);
+          state.searchQuery = '';
+          document.getElementById('searchInput').value = '';
+          closeModal('resetModal');
+
+          if (isApiConfigured()) {
+            await syncFromSheet(true);
+          } else {
+            state.shops = INITIAL_SHOPS.map(s => ({ ...s }));
+            state.records = createDefaultRecords(state.shops);
+            saveState();
+            renderAll();
+            showToast('ล้างแคชในเครื่องเรียบร้อยแล้ว');
+          }
+        });
+      }
+
+      loadState();
+      bindEvents();
+      renderAll();
+      if (isApiConfigured()) {
+        syncFromSheet(false);
+      }
+    })();
+  </script>
+</body>
+</html>
